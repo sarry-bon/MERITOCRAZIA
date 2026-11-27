@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MERITOCRAZIA.exe</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@900&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090015;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow-x:hidden;
+ animation:bg 4s infinite alternate;
+}
+@keyframes bg{
+ from{background-color:#090015}
+ to{background-color:#170027}
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;pointer-events:none;z-index:5;
+ background:repeating-linear-gradient(transparent 0px,transparent 3px,#ffffff09 4px);
+}
+.neon{
+ text-shadow:3px 3px #ff00a8, -2px -2px #00ffff;
+}
+header{
+ text-align:center;
+ padding:35px 10px 15px;
+ background:linear-gradient(90deg,#ff00a8,#6500ff,#00d9ff,#ff00a8);
+ background-size:300%;
+ animation:rainbow 3s linear infinite;
+}
+@keyframes rainbow{to{background-position:300%}}
+h1{
+ font-family:'Press Start 2P';
+ font-size:clamp(23px,6vw,48px);
+ line-height:1.6;
+ margin:10px 0;
+ color:white;
+}
+header p{font-weight:900;font-size:13px}
+.container{max-width:750px;margin:auto;padding:15px}
+.panel{
+ background:#171329;
+ border:3px solid #ff00d9;
+ border-radius:15px;
+ padding:22px;
+ margin:22px 0;
+ box-shadow:8px 8px 0 #00ffff,0 0 25px #ff00a855;
+}
+.title{
+ font-family:'Press Start 2P';
+ color:#00ffff;
+ font-size:15px;
+ line-height:1.8;
+ text-align:center;
+}
+input[type=range]{
+ width:100%;
+ accent-color:#ff00d9;
+ cursor:pointer;
+ margin:25px 0;
+}
+.value{
+ font-family:'Orbitron';
+ text-align:center;
+ font-size:75px;
+ font-weight:900;
+ color:#faff00;
+ text-shadow:5px 5px #ff00a8;
+}
+.labels{
+ display:flex;justify-content:space-between;
+ font-size:11px;font-weight:bold;color:#aaa;
+}
+#description{text-align:center;color:#ff71d5;font-weight:bold}
+button{
+ font-family:'Press Start 2P';
+ cursor:pointer;
+}
+.go{
+ width:100%;
+ border:0;
+ padding:24px 10px;
+ background:#faff00;
+ color:#140021;
+ font-size:17px;
+ line-height:1.7;
+ border-radius:10px;
+ box-shadow:0 7px #ff00a8,0 0 25px #faff00;
+ animation:pulse 1s infinite alternate;
+}
+@keyframes pulse{
+ to{transform:scale(1.025);filter:hue-rotate(35deg)}
+}
+.go:hover{background:#00ffff}
+#result{display:none;text-align:center}
+.resulttitle{
+ font-family:'Press Start 2P';
+ font-size:18px;
+ color:#ff00d9;
+ line-height:1.8;
+}
+.flag{font-size:100px;animation:bounce 1s infinite alternate}
+@keyframes bounce{to{transform:translateY(-15px) rotate(5deg)}}
+.city{
+ font-family:'Press Start 2P';
+ font-size:clamp(24px,6vw,40px);
+ color:#faff00;
+ line-height:1.8;
+ text-shadow:5px 5px #ff00a8,0 0 25px #faff00;
+ animation:shake .15s infinite alternate;
+}
+@keyframes shake{
+ from{transform:rotate(-1deg)}
+ to{transform:rotate(1deg)}
+}
+.emoji{
+ font-size:35px;
+ letter-spacing:10px;
+ animation:rainbow 2s infinite;
+}
+#result{
+ animation:appear .5s ease-out;
+}
+@keyframes appear{
+ from{transform:scale(.1) rotate(-20deg);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.confetti{
+ position:fixed;top:-30px;
+ font-size:25px;
+ animation:fall 3s linear forwards;
+ pointer-events:none;z-index:10;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(900deg)}
+}
+footer{text-align:center;font-size:10px;color:#777;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <div style="font-size:35px">🇮🇱 💻 🗿 ⚡</div>
+ <h1 class="neon">MERITOCRAZIA<br>ULTIMATE.exe</h1>
+ <p>☠️ IL SISTEMA SA COSA FAI ☠️</p>
+</header>
+
+<div class="container">
+
+<div class="panel">
+ <div class="emoji">🤓 📚 🧠</div>
+ <div class="title">QUANTO SEI BRAVO A SCUOLA?</div>
+
+ <div class="value" id="number">50%</div>
+
+ <input type="range" min="0" max="100" value="50" id="skill"
+ oninput="update()">
+
+ <div class="labels">
+ <span>💀 DISASTRO</span>
+ <span>🤓 GENIO</span>
+ </div>
+ <p id="description">STUDENTE NELLA NORMA</p>
+
+ <button class="go" onclick="calculate()">
+ ⚡ CALCOLA IL MIO DESTINO ⚡
+ </button>
+</div>
+
+<div id="result" class="panel">
+ <div class="resulttitle">IL DESTINO HA DECISO.</div>
+ <div class="emoji">⚡💀⚡💀⚡</div>
+ <div class="flag" id="flag"></div>
+ <div class="city" id="city"></div>
+ <div class="emoji">🗿🇮🇱🤓🔥</div>
+ <p style="color:#00ffff;font-weight:bold">
+ IL COMPUTER NON SBAGLIA MAI.
+ </p>
+</div>
+
+</div>
+
+<footer>
+ MERITOCRAZIA SYSTEM 9000™<br>
+ POWERED BY AURA SIGMA 🗿
+</footer>
+
+<script>
+const descriptions=[
+ [0,"💀 NON COMMENTIAMO."],
+ [20,"🥔 LIVELLO PATATA."],
+ [40,"😴 SOPRAVVIVENZA SCOLASTICA."],
+ [60,"🤓 NERD IN FORMAZIONE."],
+ [80,"🧠 CERVELLO POTENZIATO."],
+ [95,"👑 IMPERATORE DEL SAPERE."]
+];
+
+function update(){
+ const v=+document.getElementById('skill').value;
+ document.getElementById('number').textContent=v+"%";
+ let d=descriptions.filter(x=>v>=x[0]).pop();
+ document.getElementById('description').textContent=d[1];
+}
+
+const places=[
+ ["🇩🇰","COPENAGHEN"],
+ ["🇪🇸","BARCELLONA"],
+ ["🇵🇹","LISBONA"],
+ ["🇮🇱","ISRAELE"]
+];
+
+function calculate(){
+ const p=places[Math.floor(Math.random()*places.length)];
+ document.getElementById('flag').textContent=p[0];
+ document.getElementById('city').textContent=p[1];
+ const r=document.getElementById('result');
+ r.style.display='block';
+ r.style.animation='none';
+ void r.offsetWidth;
+ r.style.animation='appear .5s ease-out';
+ for(let i=0;i<70;i++){
+  const e=document.createElement('div');
+  e.className='confetti';
+  e.textContent=["💀","🔥","🇮🇱","🗿","🤓","⚡","💸"][Math.floor(Math.random()*7)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(2+Math.random()*3)+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),5000);
+ }
+ r.scrollIntoView({behavior:'smooth'});
+}
+update();
+</script>
+</body>
+</html>
+
